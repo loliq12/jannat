@@ -35,7 +35,16 @@
       justify-content: center;
       align-items: center;
       position: relative;
-      padding: 20px 0 135px;
+      padding: 20px 0 155px;
+      transition: background 0.8s ease;
+    }
+
+    body.sky-lit {
+      background:
+        radial-gradient(circle at 25% 15%, rgba(96, 197, 241, 0.35), transparent 45%),
+        radial-gradient(circle at 75% 20%, rgba(74, 222, 128, 0.28), transparent 48%),
+        radial-gradient(circle at 50% 0%, rgba(254, 240, 138, 0.26), transparent 55%),
+        radial-gradient(circle at top, #13294b 0%, var(--bg-dark) 78%);
     }
 
     /* القمر المتحرك من Tenor */
@@ -48,9 +57,9 @@
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #fffbeb, var(--moon-gold));
       box-shadow: 0 0 35px rgba(254, 240, 138, 0.4), 0 0 80px rgba(96, 197, 241, 0.22);
-      z-index: 1;
+      z-index: 2;
       overflow: hidden;
-      transition: transform 1s ease, box-shadow 1s ease;
+      transition: transform 0.8s ease, box-shadow 0.8s ease;
     }
     .moon .tenor-gif-embed {
       width: 100% !important;
@@ -58,15 +67,26 @@
       margin: 0 !important;
     }
     .moon.bright {
-      transform: scale(1.15);
-      box-shadow: 0 0 55px rgba(254, 240, 138, 0.8), 0 0 110px rgba(74, 222, 128, 0.35);
+      transform: scale(1.22);
+      box-shadow: 0 0 60px rgba(254, 240, 138, 0.95), 0 0 120px rgba(74, 222, 128, 0.45);
     }
 
     #snow-canvas {
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100vh;
       pointer-events: none;
-      z-index: 2;
+      z-index: 3;
+    }
+
+    #sky-lights-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 8;
     }
 
     .game-container {
@@ -229,13 +249,13 @@
     /* سانتا كلوز يظهر فقط في مشهد أمنية جنات */
     .santa-dock {
       position: fixed;
-      bottom: -240px;
+      bottom: -320px;
       left: 50%;
       transform: translateX(-50%);
       width: 92%;
       max-width: 440px;
-      background: rgba(15, 23, 42, 0.96);
-      border: 1px solid rgba(254, 240, 138, 0.42);
+      background: rgba(15, 23, 42, 0.97);
+      border: 1px solid rgba(254, 240, 138, 0.45);
       border-bottom: none;
       border-radius: 20px 20px 0 0;
       padding: 12px 16px;
@@ -243,20 +263,25 @@
       align-items: center;
       gap: 12px;
       z-index: 10;
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
       transition: bottom 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .santa-dock.show {
       bottom: 0;
     }
-    .santa-gif {
-      width: 82px;
-      height: 82px;
-      object-fit: cover;
+    .santa-embed-wrap {
+      width: 96px;
+      height: 96px;
       flex-shrink: 0;
       border-radius: 14px;
+      overflow: hidden;
       border: 1px solid rgba(254, 240, 138, 0.35);
       background: #0f172a;
+    }
+    .santa-embed-wrap .tenor-gif-embed {
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
     }
     .santa-text {
       text-align: right;
@@ -303,6 +328,7 @@
   </div>
 
   <canvas id="snow-canvas"></canvas>
+  <canvas id="sky-lights-canvas"></canvas>
 
   <main class="game-container">
     <div class="badge">عام جديد • 2027</div>
@@ -366,6 +392,216 @@
 
       <div class="yassin-wish">
         أمنيتي يا أميرتي <span>جنّتي وجنّتي</span>...<br/>
+        أن تطول هذه الابتسامة في هذا الوجه المبتسم.<br/>
+        <span>يبتسم القمر في ابتسامتكِ</span>،<br/>
+        بل أنتِ القمر يا <span>جنّتي وجنّتي وأميرتي وحبّي</span>.
+      </div>
+
+      <p id="saved-wish-line" style="font-size:0.88rem; color:#60c5f1; margin-bottom:10px;"></p>
+
+      <button class="btn" onclick="sparkleCelebrate()">إضاءة السماء</button>
+      <button class="btn btn-ghost" onclick="restartGame()">إعادة الرحلة</button>
+    </section>
+  </main>
+
+  <!-- سانتا كلوز Tenor يظهر فقط في مشهد أمنية جنات -->
+  <aside class="santa-dock" id="santa-dock">
+    <div class="santa-embed-wrap">
+      <div class="tenor-gif-embed" data-postid="11509185119968889546" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+        <a href="https://tenor.com/view/erlebnismalerei-malkarten-malbuch-ausmalen-fun-gif-11509185119968889546">Erlebnismalerei Malkarten GIF</a>
+      </div>
+    </div>
+    <div class="santa-text">
+      <strong>سانتا كلوز:</strong>
+      <span>«عامٌ سعيد يا جنات. أريد منكِ أن تتمنّي أمنيةً واحدةً الآن، فهذه الليلة تتّسع للأماني.»</span>
+    </div>
+  </aside>
+
+  <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+  <script>
+    function refreshTenorEmbeds() {
+      if (window.TenorEmbeds && typeof window.TenorEmbeds.init === 'function') {
+        window.TenorEmbeds.init();
+      }
+    }
+
+    function goToScene(num) {
+      document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+      document.getElementById('scene-' + num).classList.add('active');
+
+      const santa = document.getElementById('santa-dock');
+      const moon = document.getElementById('moon');
+
+      if (num === 3) {
+        santa.classList.add('show');
+        moon.classList.remove('bright');
+        refreshTenorEmbeds();
+      } else if (num === 4) {
+        santa.classList.remove('show');
+        moon.classList.add('bright');
+      } else {
+        santa.classList.remove('show');
+        moon.classList.remove('bright');
+        document.body.classList.remove('sky-lit');
+      }
+    }
+
+    function revealYassinWish() {
+      const input = document.getElementById('jannat-wish-input').value.trim();
+      const savedLine = document.getElementById('saved-wish-line');
+      if (input) {
+        savedLine.textContent = 'أمنيتكِ التي حفظتها الليلة: «' + input + '»';
+      } else {
+        savedLine.textContent = 'حُفظت أمنيتكِ في قلبكِ، وبقيت أمنية ياسين لكِ.';
+      }
+      goToScene(4);
+      sparkleCelebrate();
+    }
+
+    function restartGame() {
+      document.getElementById('jannat-wish-input').value = '';
+      goToScene(1);
+    }
+
+    const snowCanvas = document.getElementById('snow-canvas');
+    const snowCtx = snowCanvas.getContext('2d');
+    const lightsCanvas = document.getElementById('sky-lights-canvas');
+    const lightsCtx = lightsCanvas.getContext('2d');
+
+    let flakes = [];
+    let sparkles = [];
+    let beams = [];
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      [snowCanvas, lightsCanvas].forEach(c => {
+        c.width = Math.floor(w * dpr);
+        c.height = Math.floor(h * dpr);
+        c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+      });
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 65; i++) {
+      flakes.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 2.4 + 1,
+        s: Math.random() * 0.85 + 0.35,
+        d: Math.random() * 0.6 - 0.3
+      });
+    }
+
+    function sparkleCelebrate() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const colors = ['#fef08a', '#60c5f1', '#4ade80', '#ffffff'];
+
+      document.body.classList.remove('sky-lit');
+      void document.body.offsetWidth;
+      document.body.classList.add('sky-lit');
+
+      // أشعة سماء صاعدة
+      for (let i = 0; i < 6; i++) {
+        beams.push({
+          x: w * (0.12 + i * 0.15 + (Math.random() * 0.06 - 0.03)),
+          width: 36 + Math.random() * 44,
+          alpha: 0.55,
+          color: colors[i % colors.length]
+        });
+      }
+
+      // انفجارات نجوم في أنحاء السماء
+      const centers = [
+        [w * 0.5, h * 0.25],
+        [w * 0.25, h * 0.35],
+        [w * 0.75, h * 0.32],
+        [w * 0.5, h * 0.55]
+      ];
+
+      centers.forEach(([cx, cy]) => {
+        for (let i = 0; i < 28; i++) {
+          const angle = (Math.PI * 2 * i) / 28 + Math.random() * 0.2;
+          const speed = 2.2 + Math.random() * 5.2;
+          sparkles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            r: 2.5 + Math.random() * 2.8,
+            life: 65 + Math.random() * 35,
+            maxLife: 100,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      });
+    }
+
+    function draw() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      // الثلج
+      snowCtx.clearRect(0, 0, w, h);
+      snowCtx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      flakes.forEach(f => {
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fill();
+        f.y += f.s;
+        f.x += f.d;
+        if (f.y > h) {
+          f.y = -5;
+          f.x = Math.random() * w;
+        }
+      });
+
+      // أضواء ونجوم السماء
+      lightsCtx.clearRect(0, 0, w, h);
+
+      beams = beams.filter(b => b.alpha > 0.01);
+      beams.forEach(b => {
+        const grad = lightsCtx.createLinearGradient(0, h, 0, 0);
+        grad.addColorStop(0, 'transparent');
+        grad.addColorStop(0.5, b.color);
+        grad.addColorStop(1, 'transparent');
+        lightsCtx.save();
+        lightsCtx.globalAlpha = b.alpha * 0.35;
+        lightsCtx.fillStyle = grad;
+        lightsCtx.fillRect(b.x - b.width / 2, 0, b.width, h);
+        lightsCtx.restore();
+        b.alpha *= 0.965;
+      });
+
+      sparkles = sparkles.filter(p => p.life > 0);
+      sparkles.forEach(p => {
+        lightsCtx.save();
+        lightsCtx.globalAlpha = Math.max(p.life / p.maxLife, 0);
+        lightsCtx.shadowBlur = 12;
+        lightsCtx.shadowColor = p.color;
+        lightsCtx.fillStyle = p.color;
+        lightsCtx.beginPath();
+        lightsCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        lightsCtx.fill();
+        lightsCtx.restore();
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.98;
+        p.vy = p.vy * 0.98 + 0.05;
+        p.life--;
+      });
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+</body>
+</html>
+<br/>
         أن تطول هذه الابتسامة في هذا الوجه المبتسم.<br/>
         <span>يبتسم القمر في ابتسامتكِ</span>،<br/>
         بل أنتِ القمر يا <span>جنّتي وجنّتي وأميرتي وحبّي</span>.
